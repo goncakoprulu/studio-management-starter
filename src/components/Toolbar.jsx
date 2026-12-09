@@ -1,4 +1,15 @@
 import Icon from './Icon.jsx';
-export default function Toolbar({ studio, menuOpen, toggleMenu }) {
-  return <header className="toolbar"><div className="toolbar-title"><button className="icon-button menu-button" aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={toggleMenu}><Icon name={menuOpen ? 'close' : 'menu'}/></button><span className="studio-icon"><Icon name="rooms"/></span><strong>{studio.name}</strong></div><span className="toolbar-caption">Stüdyo Yönetim Paneli</span></header>;
+
+export default function Toolbar({ pageLabel, menuOpen, toggleMenu }) {
+  return <header className="toolbar">
+    <div className="toolbar-title">
+      <button id="menu-toggle" type="button" className="icon-button menu-button" aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={toggleMenu}>
+        <Icon name={menuOpen ? 'close' : 'menu'} />
+      </button>
+      <span className="toolbar-root">Stüdyo</span>
+      <span className="toolbar-divider" aria-hidden="true">/</span>
+      <strong>{pageLabel}</strong>
+    </div>
+    <a className="toolbar-program" href="#sessions"><Icon name="calendar" size={17} /> <span>Ders programı</span></a>
+  </header>;
 }

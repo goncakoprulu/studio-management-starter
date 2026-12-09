@@ -26,10 +26,10 @@ function ExistingSession({ id, ...props }) {
   const detail = useResource(`/api/sessions/${id}`);
   return <Resource resource={detail}>{(data) => <SessionForm session={data} {...props}/>}</Resource>;
 }
-export default function SessionsPage() {
+export default function SessionsPage({ startCreating = false }) {
   const [date, setDate] = useState(studioDate());
   const [roomId, setRoomId] = useState('');
-  const [editing, setEditing] = useState(null);
+  const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');
   const rooms = useResource('/api/rooms');
   const params = new URLSearchParams();

@@ -1,3 +1,3 @@
 export default function AppFooter() {
-  return <footer className="app-footer"><span>Studio Management</span><span>İZTÜ · Yazılım Mimarisi</span></footer>;
+  return <footer className="app-footer"><span>Studio Pilates / Yönetim paneli</span><span>İZTÜ · Studio Management</span></footer>;
 }

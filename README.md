@@ -17,3 +17,10 @@
 - `src/layouts/DashboardLayout.jsx`: Menü, üst bar, sayfa içeriği ve footer için ortak yerleşim.
 - `src/components/`: Sidebar, StatCard ve ScheduleTable gibi tekrar kullanılan parçalar.
 - `src/api.js`: Ortak API adresi ve HTTP çağrısı. `src/hooks/useResource.js`: Bir kaynağı yükleme, hata ve yenileme durumları.
+
+## Genel Bakış’ta hızlı işlemler
+
+- **Yeni oturum** ve **Yeni üye** bağlantıları ilgili formu açar.
+- **Bugünkü oturumlar** bölümünde salon seçimi, yüklenen listeyi ek bir API isteği olmadan filtreler.
+- Üye listesindeki arama, ad veya tam üye numarasıyla çalışır.
+- `src/studio-theme.css`: Renk, tipografi ve ortak görsel kimlik.
