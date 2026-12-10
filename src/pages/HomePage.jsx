@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import useResource from '../hooks/useResource.js';
 import { dateLabel, studioDate } from '../api.js';
+import { getDashboardSummary } from '../services/dashboard.service.js';
+import { listTodaySessions } from '../services/session.service.js';
 import { Resource } from '../components/Feedback.jsx';
 import StatCard from '../components/StatCard.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
@@ -30,8 +32,8 @@ function TodaySchedule({ sessions, selectedRoom, onRoomChange }) {
 
 export default function HomePage() {
   const [selectedRoom, setSelectedRoom] = useState('');
-  const summary = useResource('/api/dashboard/summary');
-  const sessions = useResource('/api/sessions/today');
+  const summary = useResource(getDashboardSummary);
+  const sessions = useResource(listTodaySessions);
 
   return <>
     <section className="studio-welcome" aria-labelledby="home-title">
