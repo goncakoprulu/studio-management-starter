@@ -1,3 +1,4 @@
+// Salon, eğitmen ve ders türlerini ortak bir liste yapısıyla gösterir.
 import { useCallback, useState } from 'react';
 import { money } from '../api.js';
 import { getLessonTypes, getRooms } from '../services/catalog.service.js';
@@ -7,6 +8,7 @@ import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
 
+// Sayfa türüne göre başlık ve listeyi alan servis seçilir.
 const catalogs = {
   rooms: {
     title: 'Salonlar',

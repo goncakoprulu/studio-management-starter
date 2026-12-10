@@ -1,3 +1,4 @@
+// Eğitmen listesini ve eğitmen ücreti işlemlerini API’ye bağlar.
 import { request } from '../api.js';
 
 export function getTrainers(options) {

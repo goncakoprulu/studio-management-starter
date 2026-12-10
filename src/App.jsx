@@ -1,3 +1,4 @@
+// Adresin # işaretinden sonraki kısmına göre görüntülenecek sayfayı seçer.
 import { useEffect, useState } from 'react';
 import DashboardLayout from './layouts/DashboardLayout.jsx';
 import { navigation } from './components/Sidebar.jsx';

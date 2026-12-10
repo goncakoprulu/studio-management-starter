@@ -1,3 +1,4 @@
+// Ders programını filtreler ve yeni veya mevcut oturumun formunu açar.
 import { useCallback, useState } from 'react';
 import { studioDate } from '../api.js';
 import { getLessonTypes, getRooms } from '../services/catalog.service.js';
@@ -81,6 +82,7 @@ function SessionForm({ session, rooms, onSaved, onCancel }) {
     </section>
   );
 }
+// Düzenlemeden önce seçilen oturumun ayrıntıları alınır.
 function ExistingSession({ id, ...props }) {
   const loadSession = useCallback((options) => getSessionById(id, options), [id]);
   const detail = useResource(loadSession);

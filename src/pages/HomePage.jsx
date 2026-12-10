@@ -1,3 +1,4 @@
+// Genel bakış sayılarını ve bugünkü programı ayrı servislerden alır.
 import { useState } from 'react';
 import useResource from '../hooks/useResource.js';
 import { dateLabel, studioDate } from '../api.js';
@@ -8,6 +9,7 @@ import StatCard from '../components/StatCard.jsx';
 import ScheduleTable from '../components/ScheduleTable.jsx';
 import Icon from '../components/Icon.jsx';
 
+// Salon filtresi yüklenmiş listeyi kullanır; yeniden istek göndermez.
 function TodaySchedule({ sessions, selectedRoom, onRoomChange }) {
   const rooms = [...new Set(sessions.map((session) => session.room))];
   const room = rooms.includes(selectedRoom) ? selectedRoom : '';

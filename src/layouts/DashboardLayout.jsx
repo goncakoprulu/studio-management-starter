@@ -1,3 +1,4 @@
+// Ortak menü, üst çubuk ve alt bilgiyi korur; children içine o anki sayfa gelir.
 import { useEffect, useRef, useState } from 'react';
 import Sidebar, { navigation } from '../components/Sidebar.jsx';
 import Toolbar from '../components/Toolbar.jsx';

@@ -1,3 +1,4 @@
+// Salon ve ders türlerini okuyan istekleri bir araya getirir.
 import { request } from '../api.js';
 
 export function getRooms(options) {

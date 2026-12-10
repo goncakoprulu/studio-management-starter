@@ -1,3 +1,4 @@
+// Ders oturumlarını okur, oluşturur ve günceller; program filtrelerini API’ye iletir.
 import { request } from '../api.js';
 
 export function getTodaySessions(options) {
@@ -5,6 +6,7 @@ export function getTodaySessions(options) {
 }
 
 export function getSessions({ date, roomId } = {}, options) {
+  // Tarih veya salon seçilmişse adrese filtre olarak eklenir.
   const query = new URLSearchParams();
   if (date) query.set('date', date);
   if (roomId) query.set('roomId', roomId);
@@ -16,6 +18,7 @@ export function getSessionById(id, options) {
   return request(`/api/sessions/getSessionById/${id}`, options);
 }
 
+// Formdaki saati ve numaraları API’nin beklediği biçime çevirir.
 function toSessionBody(values) {
   return {
     date: values.date,

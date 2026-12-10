@@ -1,3 +1,4 @@
+// Servislerin ortak istek adresini, JSON yanıtını ve hata mesajlarını yönetir.
 export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:5050').replace(/\/+$/, '');
 
 export class ApiError extends Error {
@@ -34,6 +35,7 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
   return data;
 }
 
+// Bugünün tarihi, tarayıcının konumundan bağımsız olarak İstanbul saatine göre hesaplanır.
 export function studioDate() {
   const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
   const value = (key) => parts.find((part) => part.type === key).value;

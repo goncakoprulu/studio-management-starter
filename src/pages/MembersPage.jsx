@@ -1,3 +1,4 @@
+// Üye listesini, aramayı ve üye ekleme veya düzenleme ekranını yönetir.
 import { useCallback, useState } from 'react';
 import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';

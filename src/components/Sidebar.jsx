@@ -1,3 +1,4 @@
+// Sol menü bağlantılarını gruplar ve açık sayfayı işaretler.
 import Icon from './Icon.jsx';
 
 const groups = [

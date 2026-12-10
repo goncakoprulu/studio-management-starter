@@ -1,3 +1,4 @@
+// Servisi çalıştırır, dönen veriyi veya hatayı saklar, veriyi yeniler.
 import { useEffect, useState } from 'react';
 
 export default function useResource(load) {

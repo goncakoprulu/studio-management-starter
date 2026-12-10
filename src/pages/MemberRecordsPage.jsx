@@ -1,3 +1,4 @@
+// Seçilen üyenin ders kayıtlarını, aylık ücretini ve dönem aidatını yönetir.
 import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
 import { getLessonTypes } from '../services/catalog.service.js';
@@ -66,6 +67,7 @@ function Lessons({ memberId }) {
     </section>
   );
 }
+// Ayın aidatı üye numarası ve dönem bilgisiyle bulunur.
 function PeriodDue({ memberId, period }) {
   const loadDue = useCallback(
     (options) => getMemberDue(memberId, period, options),

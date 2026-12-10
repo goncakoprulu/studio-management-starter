@@ -1,3 +1,4 @@
+// Üye, ders kaydı ve aidat isteklerinin adreslerini ve gönderilen veriyi tanımlar.
 import { request } from '../api.js';
 
 // Üye listesi bu adresten alınır. Network'te getMembers olarak görünür.

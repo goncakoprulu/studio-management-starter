@@ -1,3 +1,4 @@
+// Alan tanımlarından form üretir; neyin kaydedileceğini sayfanın verdiği onSave belirler.
 import { useState } from 'react';
 import { ApiError } from '../api.js';
 import { ErrorMessage } from './Feedback.jsx';

@@ -1,3 +1,4 @@
+// Üst çubuğu ve küçük ekranlarda menüyü açıp kapatan düğmeyi gösterir.
 import Icon from './Icon.jsx';
 
 export default function Toolbar({ pageLabel, menuOpen, toggleMenu }) {

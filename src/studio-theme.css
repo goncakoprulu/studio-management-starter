@@ -1,3 +1,4 @@
+/* Panelin renklerini, yazılarını ve dar ekrandaki görünümünü düzenler. */
 /* Studio Pilates: shared visual identity and dashboard layout. */
 :root {
   color: #25342b;
@@ -95,6 +96,7 @@ tr:hover td { background: #f5f6ed; }
   .studio-welcome-copy { max-width: 70%; }
   .studio-motion { width: 45%; }
 }
+/* 760 piksel ve altında bu kurallar devreye girer. */
 @media (max-width: 760px) {
   .sidebar { visibility: hidden; top: 62px; }
   .sidebar.is-open { visibility: visible; }

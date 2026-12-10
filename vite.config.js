@@ -1,3 +1,4 @@
+// Vite’ın React kodunu nasıl işleyeceğini belirler.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
