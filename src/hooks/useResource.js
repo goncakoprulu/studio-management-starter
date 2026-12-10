@@ -14,16 +14,19 @@ export default function useResource(load) {
     if (!load) return;
     const controller = new AbortController();
     setState({ load, revision, loading: true, data: null, error: null });
-    load({ signal: controller.signal }).then(
-      (data) => {
+    // Let React's development cleanup cancel the effect before a request starts.
+    queueMicrotask(async () => {
+      if (controller.signal.aborted) return;
+
+      try {
+        const data = await load({ signal: controller.signal });
         if (!controller.signal.aborted)
           setState({ load, revision, loading: false, data, error: null });
-      },
-      (error) => {
+      } catch (error) {
         if (!controller.signal.aborted)
           setState({ load, revision, loading: false, data: null, error });
-      },
-    );
+      }
+    });
     return () => controller.abort();
   }, [load, revision]);
 
