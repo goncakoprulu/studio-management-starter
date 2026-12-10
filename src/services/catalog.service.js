@@ -1,9 +1,9 @@
 import { request } from '../api.js';
 
-export function listRooms(options) {
-  return request('/api/rooms', options);
+export function getRooms(options) {
+  return request('/api/rooms/getRooms', options);
 }
 
-export function listLessonTypes(options) {
-  return request('/api/lesson-types', options);
+export function getLessonTypes(options) {
+  return request('/api/lesson-types/getLessonTypes', options);
 }

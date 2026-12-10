@@ -1,13 +1,13 @@
 import { useCallback, useState } from 'react';
 import { studioDate } from '../api.js';
-import { listLessonTypes, listRooms } from '../services/catalog.service.js';
+import { getLessonTypes, getRooms } from '../services/catalog.service.js';
 import {
   createSession,
-  getSession,
-  listSessions,
+  getSessionById,
+  getSessions,
   updateSession,
 } from '../services/session.service.js';
-import { listTrainers } from '../services/trainer.service.js';
+import { getTrainers } from '../services/trainer.service.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm from '../components/EditForm.jsx';
@@ -15,8 +15,8 @@ import ScheduleTable from '../components/ScheduleTable.jsx';
 import Icon from '../components/Icon.jsx';
 
 function SessionForm({ session, rooms, onSaved, onCancel }) {
-  const lessons = useResource(listLessonTypes);
-  const trainers = useResource(listTrainers);
+  const lessons = useResource(getLessonTypes);
+  const trainers = useResource(getTrainers);
   const initial = {
     date: session.date || studioDate(),
     time: session.time?.replace('.', ':') || '19:00',
@@ -82,7 +82,7 @@ function SessionForm({ session, rooms, onSaved, onCancel }) {
   );
 }
 function ExistingSession({ id, ...props }) {
-  const loadSession = useCallback((options) => getSession(id, options), [id]);
+  const loadSession = useCallback((options) => getSessionById(id, options), [id]);
   const detail = useResource(loadSession);
   return (
     <Resource resource={detail}>{(data) => <SessionForm session={data} {...props} />}</Resource>
@@ -93,9 +93,9 @@ export default function SessionsPage({ startCreating = false }) {
   const [roomId, setRoomId] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');
-  const rooms = useResource(listRooms);
+  const rooms = useResource(getRooms);
   const loadSessions = useCallback(
-    (options) => listSessions({ date, roomId }, options),
+    (options) => getSessions({ date, roomId }, options),
     [date, roomId],
   );
   const sessions = useResource(loadSessions);

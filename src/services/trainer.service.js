@@ -1,15 +1,15 @@
 import { request } from '../api.js';
 
-export function listTrainers(options) {
-  return request('/api/trainers', options);
+export function getTrainers(options) {
+  return request('/api/trainers/getTrainers', options);
 }
 
 export function getTrainerFee(trainerId, options) {
-  return request(`/api/trainers/${trainerId}/fee`, options);
+  return request(`/api/trainers/getTrainerFee/${trainerId}`, options);
 }
 
 export function updateTrainerFee(trainerId, hourlyFee) {
-  return request(`/api/trainers/${trainerId}/fee`, {
+  return request(`/api/trainers/updateTrainerFee/${trainerId}`, {
     method: 'PUT',
     body: { hourlyFee: Number(hourlyFee) },
   });

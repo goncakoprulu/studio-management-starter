@@ -1,52 +1,52 @@
 import { request } from '../api.js';
 
-export function listMembers(options) {
-  return request('/api/members', options);
+export function getMembers(options) {
+  return request('/api/members/getMembers', options);
 }
 
-export function getMember(memberId, options) {
-  return request(`/api/members/${memberId}`, options);
+export function getMemberById(memberId, options) {
+  return request(`/api/members/getMemberById/${memberId}`, options);
 }
 
 export function createMember(name) {
-  return request('/api/members', { method: 'POST', body: { name: name.trim() } });
+  return request('/api/members/createMember', { method: 'POST', body: { name: name.trim() } });
 }
 
 export function updateMember(memberId, name) {
-  return request(`/api/members/${memberId}`, {
+  return request(`/api/members/updateMember/${memberId}`, {
     method: 'PUT',
     body: { name: name.trim() },
   });
 }
 
 export function getMemberLessons(memberId, options) {
-  return request(`/api/members/${memberId}/lessons`, options);
+  return request(`/api/members/getMemberLessons/${memberId}`, options);
 }
 
 export function updateMemberLessons(memberId, lessonTypeIds) {
-  return request(`/api/members/${memberId}/lessons`, {
+  return request(`/api/members/updateMemberLessons/${memberId}`, {
     method: 'PUT',
     body: { lessonTypeIds },
   });
 }
 
 export function getMemberMonthlyFee(memberId, options) {
-  return request(`/api/members/${memberId}/monthly-fee`, options);
+  return request(`/api/members/getMemberMonthlyFee/${memberId}`, options);
 }
 
 export function updateMemberMonthlyFee(memberId, monthlyFee) {
-  return request(`/api/members/${memberId}/monthly-fee`, {
+  return request(`/api/members/updateMemberMonthlyFee/${memberId}`, {
     method: 'PUT',
     body: { monthlyFee: Number(monthlyFee) },
   });
 }
 
 export function getMemberDue(memberId, period, options) {
-  return request(`/api/members/${memberId}/dues/${period}`, options);
+  return request(`/api/members/getMemberDue/${memberId}/${period}`, options);
 }
 
 export function updateMemberDue(memberId, period, { amount, isPaid }) {
-  return request(`/api/members/${memberId}/dues/${period}`, {
+  return request(`/api/members/updateMemberDue/${memberId}/${period}`, {
     method: 'PUT',
     body: { amount: Number(amount), isPaid },
   });

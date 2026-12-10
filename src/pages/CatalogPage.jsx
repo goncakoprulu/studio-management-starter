@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { money } from '../api.js';
-import { listLessonTypes, listRooms } from '../services/catalog.service.js';
-import { getTrainerFee, listTrainers, updateTrainerFee } from '../services/trainer.service.js';
+import { getLessonTypes, getRooms } from '../services/catalog.service.js';
+import { getTrainerFee, getTrainers, updateTrainerFee } from '../services/trainer.service.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { amountField } from '../components/EditForm.jsx';
@@ -10,19 +10,19 @@ import Icon from '../components/Icon.jsx';
 const catalogs = {
   rooms: {
     title: 'Salonlar',
-    load: listRooms,
+    load: getRooms,
     description: 'Stüdyonuzdaki ders alanları.',
     icon: 'rooms',
   },
   trainers: {
     title: 'Eğitmenler',
-    load: listTrainers,
+    load: getTrainers,
     description: 'Eğitmen kadrosu ve saatlik ücret bilgileri.',
     icon: 'trainers',
   },
   lessons: {
     title: 'Ders Türleri',
-    load: listLessonTypes,
+    load: getLessonTypes,
     description: 'Program ve üye kayıtlarında kullanılan dersler.',
     icon: 'lessons',
   },

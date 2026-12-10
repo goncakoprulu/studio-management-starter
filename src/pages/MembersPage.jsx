@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react';
-import { createMember, getMember, listMembers, updateMember } from '../services/member.service.js';
+import { createMember, getMemberById, getMembers, updateMember } from '../services/member.service.js';
 import useResource from '../hooks/useResource.js';
 import { PageHeading, Resource } from '../components/Feedback.jsx';
 import EditForm, { nameField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
 
 function MemberEditor({ id, onSaved, onCancel }) {
-  const loadMember = useCallback((options) => getMember(id, options), [id]);
+  const loadMember = useCallback((options) => getMemberById(id, options), [id]);
   const member = useResource(id ? loadMember : null);
   const form = (data) => (
     <EditForm
@@ -28,7 +28,7 @@ function MemberEditor({ id, onSaved, onCancel }) {
   );
 }
 export default function MembersPage({ startCreating = false }) {
-  const members = useResource(listMembers);
+  const members = useResource(getMembers);
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
   const [notice, setNotice] = useState('');

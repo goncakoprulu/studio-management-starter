@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { money, studioDate } from '../api.js';
-import { listLessonTypes } from '../services/catalog.service.js';
+import { getLessonTypes } from '../services/catalog.service.js';
 import {
   getMemberDue,
   getMemberLessons,
   getMemberMonthlyFee,
-  listMembers,
+  getMembers,
   updateMemberDue,
   updateMemberLessons,
   updateMemberMonthlyFee,
@@ -16,7 +16,7 @@ import EditForm, { amountField } from '../components/EditForm.jsx';
 import Icon from '../components/Icon.jsx';
 
 function Lessons({ memberId }) {
-  const options = useResource(listLessonTypes);
+  const options = useResource(getLessonTypes);
   const loadLessons = useCallback((options) => getMemberLessons(memberId, options), [memberId]);
   const lessons = useResource(loadLessons);
   const [notice, setNotice] = useState('');
@@ -178,7 +178,7 @@ function Dues({ memberId }) {
   );
 }
 export default function MemberRecordsPage({ kind, memberId }) {
-  const members = useResource(listMembers);
+  const members = useResource(getMembers);
   const [revision, setRevision] = useState(0);
   const isDues = kind === 'dues';
   return (
