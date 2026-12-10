@@ -15,6 +15,7 @@ function MemberEditor({ id, onSaved, onCancel }) {
       label={id ? 'Üyeyi güncelle' : 'Üyeyi ekle'}
       onCancel={onCancel}
       onSave={async (values) => {
+        // Üye numarası varsa mevcut kaydı güncelleriz, yoksa yeni üye ekleriz.
         const saved = await (id ? updateMember(id, values.name) : createMember(values.name));
         onSaved(saved);
       }}
@@ -28,6 +29,7 @@ function MemberEditor({ id, onSaved, onCancel }) {
   );
 }
 export default function MembersPage({ startCreating = false }) {
+  // Sayfa listeyi getMembers ile ister; yükleme ve hata durumlarını useResource izler.
   const members = useResource(getMembers);
   const [query, setQuery] = useState('');
   const [editing, setEditing] = useState(startCreating ? {} : null);
@@ -67,6 +69,7 @@ export default function MembersPage({ startCreating = false }) {
             setEditing(null);
             setQuery('');
             setNotice(`${member.name} kaydedildi.`);
+            // Kayıt başarılı olunca listeyi API'den yeniden alırız.
             members.reload();
           }}
         />

@@ -11,6 +11,7 @@ export class ApiError extends Error {
 export async function request(path, { method = 'GET', body, signal } = {}) {
   let response;
   try {
+    // API'nin ana adresini servisten gelen yolla birleştirip isteği göndeririz.
     response = await fetch(`${API_URL}${path}`, {
       method,
       signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
@@ -23,6 +24,7 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
       ? 'API’ye ulaşılamadı. API kapalı olabilir; bağlantıyı ve CORS ayarını kontrol edin.'
       : 'API yanıtı alınamadı. İşlem kaydedilmiş olabilir; yeniden göndermeden önce listeyi yenileyerek kontrol edin.');
   }
+  // API'nin JSON yanıtını JavaScript'te kullanabileceğimiz veriye dönüştürürüz.
   const data = await response.json().catch(() => null);
   if (!response.ok) {
     const details = data?.errors ? Object.values(data.errors).flat() : [];

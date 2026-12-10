@@ -27,6 +27,7 @@ export default function useResource(load) {
           setState({ load, revision, loading: false, data: null, error });
       }
     });
+    // Sayfadan çıkınca veya yükleme değişince önceki istek iptal edilir.
     return () => controller.abort();
   }, [load, revision]);
 

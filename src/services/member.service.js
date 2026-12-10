@@ -1,5 +1,6 @@
 import { request } from '../api.js';
 
+// Üye listesi bu adresten alınır. Network'te getMembers olarak görünür.
 export function getMembers(options) {
   return request('/api/members/getMembers', options);
 }
@@ -8,6 +9,7 @@ export function getMemberById(memberId, options) {
   return request(`/api/members/getMemberById/${memberId}`, options);
 }
 
+// Yeni üyenin adı, POST isteğinin gövdesine yazılır.
 export function createMember(name) {
   return request('/api/members/createMember', { method: 'POST', body: { name: name.trim() } });
 }
